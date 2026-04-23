@@ -642,6 +642,12 @@ def _import_volcengine_maas() -> Type[BaseLLM]:
     return VolcEngineMaasLLM
 
 
+def _import_volcengine_ark() -> Type[BaseLLM]:
+    from langchain_community.llms.volcengine_ark import VolcEngineArkLLM
+
+    return VolcEngineArkLLM
+
+
 def _import_sparkllm() -> Type[BaseLLM]:
     from langchain_community.llms.sparkllm import SparkLLM
 
@@ -857,6 +863,8 @@ def __getattr__(name: str) -> Any:
         return _import_yandex_gpt()
     elif name == "Yuan2":
         return _import_yuan2()
+    elif name == "VolcEngineArkLLM":
+        return _import_volcengine_ark()
     elif name == "VolcEngineMaasLLM":
         return _import_volcengine_maas()
     elif name == "SparkLLM":
@@ -968,6 +976,7 @@ __all__ = [
     "VLLMOpenAI",
     "VertexAI",
     "VertexAIModelGarden",
+    "VolcEngineArkLLM",
     "VolcEngineMaasLLM",
     "WatsonxLLM",
     "WeightOnlyQuantPipeline",
@@ -1072,6 +1081,7 @@ def get_type_to_cls_dict() -> Dict[str, Callable[[], Type[BaseLLM]]]:
         "qianfan_endpoint": _import_baidu_qianfan_endpoint,
         "yandex_gpt": _import_yandex_gpt,
         "yuan2": _import_yuan2,
+        "volcengine_ark": _import_volcengine_ark,
         "VolcEngineMaasLLM": _import_volcengine_maas,
         "SparkLLM": _import_sparkllm,
         "yi": _import_yi,

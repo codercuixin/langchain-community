@@ -101,6 +101,7 @@ EXPECT_ALL = [
     "Yuan2",
     "YiLLM",
     "You",
+    "VolcEngineArkLLM",
     "VolcEngineMaasLLM",
     "WatsonxLLM",
     "SparkLLM",
